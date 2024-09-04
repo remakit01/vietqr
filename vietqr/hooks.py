@@ -64,6 +64,10 @@ app_license = "mit"
 # 	"filters": "vietqr.utils.jinja_filters"
 # }
 
+jinja = {
+	"methods": "vietqr.utils.vietqr.vietqr_generate",
+}
+
 # Installation
 # ------------
 
