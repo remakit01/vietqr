@@ -7,13 +7,13 @@ import requests
 import unidecode
 
 @frappe.whitelist()
-def vietqr_generate(doctype, docname):
+def vietqr_generate(bank_account, amount, add_info, template="qr_only"):
 	result = {
 		'result' : "Error",
 		'message' : "",
 	}
 
-	data, message = get_data(doctype, docname)
+	data, message = get_data(bank_account, amount, add_info, template)
 	
 	if message!="":
 		result["message"] = message
@@ -52,34 +52,30 @@ def vietqr_generate(doctype, docname):
 	
 	return result
 
-def get_data(doctype, docname):
+def get_data(bank_account, amount, add_info, template):
 	message = ""
-	bank_account = None
 	bank_bin = None
 	data = {}
 
-	doc = frappe.get_doc(doctype, docname)
-
-	if not doc.custom_bank_account:
+	if not bank_account:
 		message = _("Please input bank account")
 		return data, message
 	
-	bank_account = frappe.get_doc("Bank Account", doc.custom_bank_account)
+	doc_bank_account = frappe.get_doc("Bank Account", bank_account)
 	
-	bank_bin = frappe.db.get_value("Bank", bank_account.bank, "custom_bin") or None
+	bank_bin = frappe.db.get_value("Bank", doc_bank_account.bank, "custom_bin") or None
 
 	if not bank_bin:
-		message = _("Please fill BIN for {0}").format(bank_account.bank)
+		message = _("Please fill BIN for {0}").format(doc_bank_account.bank)
 		return data, message
 	
-	add_info =  "ERP {0}".format(unidecode.unidecode(doc.name)[:21])
-
 	data = {
-		"accountNo": bank_account.bank_account_no,
-		"accountName": bank_account.account_name,
+		"accountNo": doc_bank_account.bank_account_no,
+		"accountName": doc_bank_account.account_name,
 		"acqId": bank_bin, # BIN of bank: https://api.vietqr.io/v1/banks
 		"addInfo": add_info,
-		"amount": doc.grand_total,
-		"format": "vietqr_net"
+		"amount": amount,
+		"template": template
 	}
+
 	return data, message
