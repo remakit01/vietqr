@@ -6,6 +6,7 @@
  "engine": "InnoDB",
  "field_order": [
   "api_key_section",
+  "enable",
   "client_id",
   "api_key"
  ],
@@ -28,12 +29,18 @@
    "in_list_view": 1,
    "label": "API Key",
    "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "enable",
+   "fieldtype": "Check",
+   "label": "Enable"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2024-09-02 08:57:55.390627",
+ "modified": "2024-11-14 07:10:17.431951",
  "modified_by": "Administrator",
  "module": "VietQR",
  "name": "VietQR Settings",
