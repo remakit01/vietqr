@@ -104,8 +104,8 @@ def get_data(bank_account, amount, add_info, template):
 		return data, message
 	
 	add_info = remove_accent(add_info)
-	# if len(add_info) > 30:
-	# 	add_info = add_info[:30] + "..." 
+	if len(add_info) > 30:
+		add_info = add_info[:30] + "..." 
 
 	data = {
 		"accountNo": doc_bank_account.bank_account_no,
