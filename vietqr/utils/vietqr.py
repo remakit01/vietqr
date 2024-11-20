@@ -104,8 +104,9 @@ def get_data(bank_account, amount, add_info, template):
 		return data, message
 	
 	add_info = remove_accent(add_info)
-	if len(add_info) > 30:
-		add_info = add_info[:30] + "..." 
+	max_length = cint(frappe.db.get_single_value("VietQR Settings", "max_length"))
+	if  max_length > 0 and len(add_info) > max_length:
+		add_info = add_info[:max_length] + "..." 
 
 	data = {
 		"accountNo": doc_bank_account.bank_account_no,

@@ -7,6 +7,7 @@
  "field_order": [
   "api_key_section",
   "enable",
+  "max_length",
   "client_id",
   "api_key"
  ],
@@ -35,12 +36,18 @@
    "fieldname": "enable",
    "fieldtype": "Check",
    "label": "Enable"
+  },
+  {
+   "default": "30",
+   "fieldname": "max_length",
+   "fieldtype": "Int",
+   "label": "Max length of message"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2024-11-14 07:10:17.431951",
+ "modified": "2024-11-20 08:19:22.589689",
  "modified_by": "Administrator",
  "module": "VietQR",
  "name": "VietQR Settings",
