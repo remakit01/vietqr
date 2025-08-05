@@ -4,6 +4,7 @@ from frappe import _
 from frappe.utils import flt, cint
 import json
 import requests
+import re
 import unidecode
 from qr_pay import QRPay
 from pyqrcode import create as qrcreate
@@ -12,6 +13,12 @@ from base64 import b64encode, b32encode
 
 def remove_accent(text):
     return unidecode.unidecode(text)
+
+def clean_text(text):
+    text = remove_accent(text)
+    text = re.sub(r"[^a-zA-Z0-9\s\-\/\.,]", "", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
 
 @frappe.whitelist()
 def qrcode_generate(qrcode_data):
@@ -103,10 +110,10 @@ def get_data(bank_account, amount, add_info, template):
 		message = _("Please fill BIN for {0}").format(doc_bank_account.bank)
 		return data, message
 	
-	add_info = remove_accent(add_info)
+	add_info = clean_text(add_info)
 	max_length = cint(frappe.db.get_single_value("VietQR Settings", "max_length"))
 	if  max_length > 0 and len(add_info) > max_length:
-		add_info = add_info[:max_length] + "..." 
+		add_info = add_info[:max_length]
 
 	data = {
 		"accountNo": doc_bank_account.bank_account_no,
