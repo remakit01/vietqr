@@ -16,7 +16,7 @@ def remove_accent(text):
 
 def clean_text(text):
     text = remove_accent(text)
-    text = re.sub(r"[^a-zA-Z0-9\s\-\/\.,]", "", text)
+    text = re.sub(r"[^a-zA-Z0-9\s\/\.,]", "", text)  
     text = re.sub(r"\s+", " ", text).strip()
     return text
 
