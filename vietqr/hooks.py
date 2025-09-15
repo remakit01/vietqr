@@ -68,6 +68,7 @@ jinja = {
     "methods": [
 		"vietqr.utils.vietqr.remove_accent",
 		"vietqr.utils.vietqr.vietqr_generate",
+		"vietqr.utils.vietqr.clean_text",
 	]
 }
 
