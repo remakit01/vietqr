@@ -65,7 +65,10 @@ app_license = "mit"
 # }
 
 jinja = {
-	"methods": "vietqr.utils.vietqr.vietqr_generate",
+    "methods": [
+		"vietqr.utils.vietqr.remove_accent",
+		"vietqr.utils.vietqr.vietqr_generate",
+	]
 }
 
 # Installation
